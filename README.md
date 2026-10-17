@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sellwright
 
-## Getting Started
+Portfolio website for Sellwright, an eBay account management agency for sellers in the UK, Australia and the US.
 
-First, run the development server:
+Built with Next.js 16 (App Router, TypeScript) and deployed on Vercel.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Almost everything on the site lives in `lib/content.ts`:
 
-## Learn More
+| What | Where in `lib/content.ts` |
+| --- | --- |
+| Name, email, description | `site` |
+| Services | `services` |
+| Profit splits | `splits` |
+| Process steps | `steps` |
+| Monthly sales results | `results` |
+| Track record | `facts` |
+| FAQ | `faqs` |
 
-To learn more about Next.js, take a look at the following resources:
+### Updating monthly results
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. In eBay Seller Hub, go to Performance → Sales and download the **Listings sales report** for one month.
+2. Take the totals from the report:
+   - `totalSales` = sum of "Total sales (includes taxes)"
+   - `units` = sum of "Quantity sold"
+   - `net` = sum of "Net sales (net of selling costs)"
+   - `avgPrice` = `totalSales / units`
+3. Use generic product names in `top` (no brand names, no item IDs).
+4. Commit and push. Vercel redeploys automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+app/
+  layout.tsx      fonts, metadata, header and footer
+  page.tsx        home page
+  privacy/        privacy policy
+  globals.css     all styles and colour tokens
+  icon.svg        favicon
+components/       page sections
+lib/content.ts    site content
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The repo is connected to Vercel. Every push to `main` deploys to production.
+
+Set the environment variable `NEXT_PUBLIC_SITE_URL` in Vercel to the live URL (for example `https://sellwright.vercel.app`) so the sitemap and social previews use the right address.
